@@ -1,0 +1,11 @@
+node_modules
+.output
+.wxt
+.pnpm-store
+/dist/
+.env
+.env.*
+!.env.example
+stats.html
+*.log
+.DS_Store

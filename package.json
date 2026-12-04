@@ -1,0 +1,30 @@
+{
+  "name": "netease-music-web-optimize",
+  "displayName": "网易云音乐 Web 优化",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "网易云音乐的声场档案：全页 3D 唱片架、同步歌词、可编辑队列与刷新续播。",
+  "scripts": {
+    "dev": "wxt -b chrome",
+    "build": "wxt build -b chrome",
+    "zip": "wxt zip -b chrome",
+    "typecheck": "vue-tsc --noEmit",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "@unocss/reset": "^66.13.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@wxt-dev/module-vue": "^1.0.3",
+    "typescript": "^5.9.2",
+    "unocss": "^66.13.0",
+    "vue-tsc": "^3.0.5",
+    "wxt": "^0.21.5"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

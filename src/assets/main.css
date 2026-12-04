@@ -1,0 +1,362 @@
+/* ── 主题变量 ────────────────────────────────────────────────
+   WXT 注入 Shadow DOM 时会把 :root 改写成 :host，
+   所以这些变量天然只作用于我们的界面，不会污染网易云原生页面。 */
+:root {
+  --ncw-accent: #e9b768;
+  --ncw-accent-soft: #e9b76823;
+  --ncw-accent-strong: #e9b768;
+  --ncw-on-accent: #090e0b;
+
+  /* 深色（默认，对齐客户端） */
+  --ncw-bg: #101816;
+  --ncw-stage: #121c21;
+  --ncw-panel: #161f1b;
+  --ncw-player: #202923;
+  --ncw-elevated: #1c2722;
+  --ncw-card: #19231e;
+  --ncw-soft: #d8e9da0d;
+  --ncw-soft-2: #d8e9da24;
+  --ncw-border: #d9e6d51a;
+  --ncw-border-strong: #d9e6d536;
+  --ncw-text: #f1f0e7;
+  --ncw-text-2: #bcc7bb;
+  --ncw-text-3: #9aa79a;
+  --ncw-scroll: #ffffff24;
+  --ncw-shadow: 0 18px 55px #060b095e;
+  --ncw-glass: #161f1be0;
+  --ncw-overlay: rgba(0, 0, 0, 0.5);
+  --ncw-equalizer: var(--ncw-accent);
+  --ncw-deck-glow: #31433a;
+  --ncw-dock-shadow: #04090748;
+
+  --ncw-r-sm: 8px;
+  --ncw-r-md: 12px;
+  --ncw-r-lg: 18px;
+  --ncw-r-xl: 24px;
+}
+
+#ncw-app[data-theme='light'] {
+  --ncw-bg: #eaeae1;
+  --ncw-stage: #e8e3d9;
+  --ncw-panel: #f5f4e9;
+  --ncw-player: #eeefe3;
+  --ncw-elevated: #faf9f0;
+  --ncw-card: #f5f4e9;
+  --ncw-soft: #2436240b;
+  --ncw-soft-2: #2436241a;
+  --ncw-border: #24362422;
+  --ncw-border-strong: #24362440;
+  --ncw-text: #19251d;
+  --ncw-text-2: #434f45;
+  --ncw-text-3: #5c675c;
+  --ncw-scroll: #00000026;
+  --ncw-shadow: 0 16px 48px rgba(20, 22, 28, 0.14);
+  --ncw-glass: #f5f4e9dd;
+  --ncw-overlay: rgba(255, 255, 255, 0.6);
+  --ncw-deck-glow: #d4d7c7;
+  --ncw-dock-shadow: #24362416;
+}
+
+:host {
+  all: initial;
+  display: block;
+  font-family: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input::placeholder {
+  color: var(--ncw-text-3);
+}
+
+input {
+  border: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+:where(button, a, input, textarea, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--ncw-accent);
+  outline-offset: 2px;
+}
+
+:where(button, input):disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+/* ── 应用外壳 ────────────────────────────────────────────── */
+#ncw-app {
+  --ncw-player-height: 78px;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background: var(--ncw-bg);
+  color: var(--ncw-text);
+  isolation: isolate;
+}
+
+.ncw-workspace { position: relative; flex: 1; min-height: 0; isolation: isolate; }
+.ncw-shell { display: flex; height: 100%; }
+.ncw-browser { display: flex; min-width: 0; min-height: 0; flex: 1; flex-direction: column; }
+.ncw-browser > main:focus { outline: none; }
+
+.ncw-tabular, .ncw-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.ncw-mono { font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; }
+
+.ncw-chrome-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 3px 10px;
+  border: 1px solid var(--ncw-border-strong);
+  border-radius: 5px;
+  color: var(--ncw-text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ncw-chrome-button:hover:not(:disabled), .ncw-chrome-button[aria-pressed='true'] {
+  background: var(--ncw-soft);
+  border-color: var(--ncw-accent);
+  color: var(--ncw-accent);
+}
+
+@media (max-width: 620px) {
+  #ncw-app { --ncw-player-height: 110px; }
+  .ncw-shell { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ncw-app *, #ncw-app *::before, #ncw-app *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.ncw-divider {
+  height: 1px;
+  background: var(--ncw-border);
+}
+
+.ncw-grain::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  opacity: 0.35;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--ncw-soft-2) 1px,
+    transparent 0
+  );
+  background-size: 4px 4px;
+  pointer-events: none;
+}
+
+/* ── 过渡 ────────────────────────────────────────────────── */
+.ncw-fade-enter-active,
+.ncw-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.ncw-fade-enter-from,
+.ncw-fade-leave-to {
+  opacity: 0;
+}
+
+.ncw-slide-enter-active,
+.ncw-slide-leave-active {
+  transition:
+    transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.26s ease;
+}
+
+.ncw-slide-enter-from,
+.ncw-slide-leave-to {
+  transform: translateX(24px);
+  opacity: 0;
+}
+
+.ncw-rise-enter-active {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.34s ease;
+}
+
+.ncw-rise-enter-from {
+  transform: translateY(14px);
+  opacity: 0;
+}
+
+@keyframes ncw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ncw-spin {
+  animation: ncw-spin 20s linear infinite;
+}
+
+@keyframes ncw-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* 播放中的三根跳动竖条 */
+.ncw-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.ncw-bars span {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--ncw-equalizer);
+  animation: ncw-pulse 0.9s ease-in-out infinite;
+}
+
+.ncw-bars span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.ncw-bars span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.ncw-bars.is-paused span {
+  animation-play-state: paused;
+}
+
+@keyframes ncw-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ncw-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--ncw-soft);
+}
+
+.ncw-skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ncw-soft-2),
+    transparent
+  );
+  animation: ncw-shimmer 1.4s infinite;
+}
+
+/* ── 页面容器 ────────────────────────────────────────────── */
+.ncw-wrap {
+  width: 100%;
+  max-width: var(--ncw-content-max, 1440px);
+  margin-inline: auto;
+  padding-inline: clamp(14px, 3vw, 36px);
+}
+
+.ncw-page {
+  padding-block: 24px 40px;
+}
+
+.ncw-hero-fade {
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+
+/* ── 卡片 / 行悬浮态（不用 group，避免整行一起高亮） ────────── */
+.ncw-card-hover-lift,
+.ncw-card-hover-zoom,
+.ncw-card-hover-show,
+.ncw-card-hover-slide {
+  transition: all 0.3s ease;
+}
+
+.ncw-card:hover .ncw-card-hover-lift {
+  transform: translateY(-4px);
+}
+
+.ncw-card:hover .ncw-card-hover-zoom {
+  transform: scale(1.06);
+}
+
+.ncw-card:hover .ncw-card-hover-show {
+  opacity: 1;
+}
+
+.ncw-card:hover .ncw-card-hover-slide {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.ncw-card:hover .ncw-card-hover-accent {
+  color: var(--ncw-accent);
+}
+
+.ncw-row-hover-show {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ncw-row-hover:hover .ncw-row-hover-show,
+.ncw-row-hover:focus-within .ncw-row-hover-show {
+  opacity: 1;
+}
